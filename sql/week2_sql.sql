@@ -93,3 +93,43 @@ CREATE INDEX tim_khach_hang ON orders (customer_id) ;
 	round(AVG(ngay_dat_don - ngay_truoc), 1) as trung_binh_thoi_gian
 	from don_truoc
 	where ngay_truoc is not null;
+
+-- Kiểm tra câu 1, 2 
+
+select 
+oi.seller_id,
+count(distinct o.order_id ) as so_don,
+round(AVG(review_score), 2) as diem_tb
+from order_reviews oo
+join orders o 
+on oo.order_id = o.order_id 
+join order_items oi 
+on oi.order_id = o.order_id 
+where o.order_status = 'delivered'
+group by oi.seller_id
+having count(distinct o.order_id) >= 100
+order by diem_tb asc
+limit 10;
+
+with cap_don as (
+	select 
+	oi.seller_id,
+	o.order_id,
+	avg(t.review_score) as diem
+	from orders o 
+	join order_items oi 
+	on o.order_id = oi.order_id 
+	join order_reviews t 
+	on o.order_id = t.order_id 
+	where o.order_status = 'delivered'
+	group by oi.seller_id, o.order_id 
+)
+	select 
+	seller_id,
+	count(*) as so_don,
+	round(avg(diem), 2) as diem_tb
+	from cap_don
+	group by seller_id
+	having count(*) >= 100
+	order by diem_tb asc
+	limit 10;

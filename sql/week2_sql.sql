@@ -1,4 +1,4 @@
--- Bài 3.1: Top 3 sản phẩm bán chạy nhất trong mỗi danh mục
+-- Bài 3.1: Top 3 sản phẩm bán chạy nhất trong mỗi danh mục	
 
 	with tong_hang as (
 		select 
